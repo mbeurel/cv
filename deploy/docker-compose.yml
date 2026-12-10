@@ -1,59 +1,93 @@
-version: "3"
+# Docker Swarm stack.
+# Values taken from deploy/.env.
 
 services:
   nginx:
-    container_name: ${COMPOSE_PROJECT_NAME}-nginx
-    image:          australproject/nginx:1.26
+    image: australproject/nginx:1.30
     networks:
-      - traefik
-    restart:        unless-stopped
-    depends_on:
-      - php
+      - traefik-swarm
+      - internal
     volumes:
       - "./../:/home/www-data/website"
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.middlewares.redirect-to-https.redirectScheme.scheme=https"
-      - "traefik.http.middlewares.redirect-to-https.redirectScheme.permanent=true"
-      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}.rule=Host(`${DOMAIN}`)"
-      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}.entryPoints=web"
-      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}.middlewares=redirect-to-https@file"
-      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.rule=Host(`${DOMAIN}`)"
-      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.entryPoints=websecure"
-      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.tls=true"
-      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.tls.certresolver=${CERT_RESOLVER}"
-      - "traefik.http.routers.${COMPOSE_PROJECT_NAME}-https.tls.domains[0].main=${DOMAIN}"
     environment:
-      TZ:           ${TZ}
-      APP_DEBUG:    ${APP_DEBUG}
-      APP_ENV:      ${APP_ENV}
-      DOMAIN:       ${DOMAIN}
-      PUBLIC_DIR:   ${PUBLIC_DIR}
-      HTTPS:        ${HTTPS}
-    links:
-      - php
+      TZ:           "Europe/Paris"
+      APP_DEBUG:    "true"
+      APP_ENV:      "dev"
+      DOMAIN:       "cv.matthieu.yipikai.dev"
+      PUBLIC_DIR:   "public"
+      HTTPS:        "on"
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      resources:
+        limits:
+          memory: 128M
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        order: start-first
+      restart_policy:
+        condition: any
+      # In Swarm mode, Traefik only reads labels set on the service (deploy.labels).
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=traefik-swarm"
+        - "traefik.http.services.mbeurel-cv.loadbalancer.server.port=80"
+        - "traefik.http.middlewares.redirect-to-https.redirectScheme.scheme=https"
+        - "traefik.http.middlewares.redirect-to-https.redirectScheme.permanent=true"
+        - "traefik.http.routers.mbeurel-cv.rule=Host(`cv.matthieu.yipikai.dev`)"
+        - "traefik.http.routers.mbeurel-cv.entryPoints=web"
+        - "traefik.http.routers.mbeurel-cv.middlewares=redirect-to-https@file"
+        - "traefik.http.routers.mbeurel-cv.service=mbeurel-cv"
+        - "traefik.http.routers.mbeurel-cv-https.rule=Host(`cv.matthieu.yipikai.dev`)"
+        - "traefik.http.routers.mbeurel-cv-https.entryPoints=websecure"
+        - "traefik.http.routers.mbeurel-cv-https.service=mbeurel-cv"
+        - "traefik.http.routers.mbeurel-cv-https.tls=true"
+        - "traefik.http.routers.mbeurel-cv-https.tls.certresolver=ovhProvider"
+        - "traefik.http.routers.mbeurel-cv-https.tls.domains[0].main=cv.matthieu.yipikai.dev"
 
   php:
-    container_name: ${COMPOSE_PROJECT_NAME}-php
     image: australproject/php:8.2
-    restart: unless-stopped
+    # Internal network only: on the shared traefik-swarm network, the "php" alias
+    # would also resolve to the php services of other stacks.
     networks:
-      - traefik
+      - internal
     volumes:
       - "./../:/home/www-data/website"
       - "./../var/docker-log/php:/var/log"
     environment:
-      TZ: ${TZ}
-      APP_ENV: ${APP_ENV}
-      APP_DEBUG: ${APP_DEBUG}
-      XDEBUG: ${XDEBUG}
-      DOMAIN: ${DOMAIN}
-      PHP_MEMORY_LIMIT: ${PHP_MEMORY_LIMIT}
-      PHP_MAX_EXECUTION_TIME: ${PHP_MAX_EXECUTION_TIME}
-      PHP_MAX_INPUT_TIME: ${PHP_MAX_INPUT_TIME}
-      PHP_MAX_INPUT_VARS: ${PHP_MAX_INPUT_VARS}
+      TZ:                     "Europe/Paris"
+      APP_ENV:                "dev"
+      APP_DEBUG:              "true"
+      XDEBUG:                 "0"
+      DOMAIN:                 "cv.matthieu.yipikai.dev"
+      PHP_MEMORY_LIMIT:       "1G"
+      PHP_MAX_EXECUTION_TIME: "240"
+      PHP_MAX_INPUT_TIME:     "60"
+      PHP_MAX_INPUT_VARS:     "5000"
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      resources:
+        limits:
+          memory: 1G
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        order: start-first
+      restart_policy:
+        condition: any
 
 networks:
-  traefik:
-    external:
-      name: traefik
+  traefik-swarm:
+    external: true
+  internal:
+    driver: overlay

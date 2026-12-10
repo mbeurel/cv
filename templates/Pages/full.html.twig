@@ -1,0 +1,480 @@
+{% extends 'Layout/layout.html.twig' %}
+{% block left %}
+  <twig:LeftTop name="Matthieu BEUREL" baseline="" picture="/images/matthieu-beurel-photo.jpg" />
+  <twig:Title htmlTag="h2" value="Contact" underline="{{ true }}"></twig:Title>
+  <twig:BlockContainer>
+    <twig:block name="content">
+      <twig:ListWithPicto children="{{ [
+        {
+          "picto": "yipikai/phone",
+          "entitled": "06.59.60.32.35"
+        },
+        {
+          "picto": "yipikai/mail",
+          "entitled": "matthieu@yipikai.studio"
+        },
+        {
+          "picto": "yipikai/pin-map1",
+          "entitled": "134 route de vertou, 44200 Nantes"
+        },
+        {
+          "picto": "other/github",
+          "entitled": "Github Perso",
+          "url": "https://github.com/mbeurel"
+        },
+        {
+          "picto": "other/github",
+          "entitled": "Github Yipikai Studio",
+          "url": "https://github.com/yipikai-studio"
+        },
+        {
+          "picto": "other/github",
+          "entitled": "Github Austral",
+          "url": "https://github.com/austral-project"
+        },
+        {
+          "picto": "other/linkedin",
+          "entitled": "LinkedIn",
+          "class": "linkedin",
+          "url": "https://www.linkedin.com/in/matthieubeurel/"
+        }
+      ] }}"></twig:ListWithPicto>
+    </twig:block>
+  </twig:BlockContainer>
+
+  <twig:Title htmlTag="h2" value="Compétences" underline="{{ true }}"></twig:Title>
+  <twig:BlockContainer>
+    <twig:block name="content">
+      <twig:Text wysiwyg="{{ true }}" theme="md">
+        <twig:block name="content">
+          <p><strong>Langages :</strong> PHP (5 → 8.4), JavaScript (VanillaJS, modules ES), TypeScript, HTML, CSS, SQL, Python, Bash</p>
+          <p><strong>Back-end :</strong> Symfony (1.x → 7.4), Doctrine, Messenger, Scheduler, UX Twig Components, API REST, Mercure (temps réel)</p>
+          <p><strong>Front-end :</strong> Twig, SASS, LESS, Webpack Encore, Storybook, GSAP, Chart.js, jQuery, notions d’Angular</p>
+          <p><strong>Bases de données :</strong> PostgreSQL, MySQL / MariaDB, Elasticsearch, Redis</p>
+          <p><strong>DevOps & infogérance :</strong> Docker, Docker Swarm, Traefik, HAProxy, Ansible, Kubernetes, Vagrant, Nginx, Debian / Ubuntu / Alpine, Borg / Borgmatic, Authentik (SSO / OIDC), Beszel, Dozzle, Bitbucket Pipelines, GitHub Actions</p>
+          <p><strong>Paiement & API :</strong> Stripe, MangoPay, API Google, Facebook, Instagram, géocodage</p>
+          <p><strong>Scraping & données :</strong> Chrome headless, Symfony Panther, Goutte, extraction PDF, machine learning (LibLinear), lemmatisation (TreeTagger)</p>
+          <p><strong>Python :</strong> outils d'exploitation et de sécurité (analyse de logs, bannissement automatique, sauvegardes), automatisation</p>
+          <p><strong>IA :</strong> serveurs MCP pour connecter des assistants IA aux outils métier</p>
+          <p><strong>Qualité & méthodes :</strong> PHPUnit, PHPStan, PHP-CS-Fixer, Rector, deptrac, CI GitHub Actions, Git, SVN, revue de code, spécifications techniques</p>
+          <p><strong>Autres expertises :</strong> accessibilité numérique (RGAA), performance, intégration responsive et pixel perfect, design system</p>
+          <p><strong>Outils :</strong> PHPStorm, Visual Studio Code, Vim, PyCharm</p>
+        </twig:block>
+      </twig:Text>
+    </twig:block>
+  </twig:BlockContainer>
+
+  <twig:Title htmlTag="h2" value="Formation" underline="{{ true }}"></twig:Title>
+  <twig:BlockContainer>
+    <twig:block name="content">
+      <twig:Text wysiwyg="{{ true }}" theme="md">
+        <twig:block name="content">
+          <p><strong>BTS IRIS</strong><br>Informatique et réseaux pour l’industrie et les services techniques</p>
+          <p><strong>Autodidacte</strong><br>Veille technique continue : chaque nouvelle version de Symfony et de PHP est appliquée sur Austral et les projets du studio</p>
+        </twig:block>
+      </twig:Text>
+    </twig:block>
+  </twig:BlockContainer>
+
+  <twig:Title htmlTag="h2" value="OpenSource" underline="{{ true }}"></twig:Title>
+  <twig:BlockContainer>
+    <twig:block name="content">
+      <twig:Text wysiwyg="{{ true }}" theme="md">
+        <twig:block name="content">
+          <p><strong>Austral</strong><a href="https://github.com/austral-project" class="link-picto"><twig:Picto name="yipikai/link" /></a><br>Back-office et CMS modulaire pour Symfony, en production depuis 2018 et OpenSource depuis 2022 : une vingtaine de bundles MIT sur Packagist. Il gère plusieurs sites et plusieurs langues depuis un seul back-office et fournit une boîte à outils commune avec des générateurs de code. V4 en cours sur Symfony 7.4 et PHP 8.4.</p>
+          <p><strong>Containers Docker</strong><a href="https://github.com/mbeurel" class="link-picto"><twig:Picto name="yipikai/link" /></a><br>Environnements de développement derrière le reverse proxy Traefik : PostgreSQL, MySQL, Elasticsearch…</p>
+          <p><strong>Kubernetes</strong><br>Environnement de test K8S préconfiguré via Vagrant et scripts bash, pour se former et monter en compétences</p>
+          <p><strong>Extension Chrome</strong><a href="https://github.com/mbeurel/chrome-proxy-extensions" class="link-picto"><twig:Picto name="yipikai/link" /></a><br>Connexion automatique à un proxy depuis un Chrome headless</p>
+          <p><strong>LibLinear PHP</strong><a href="https://github.com/mbeurel/php-liblinear" class="link-picto"><twig:Picto name="yipikai/link" /></a><br>Interface PHP pour la librairie de machine learning LibLinear</p>
+          <p><strong>Lemmatizer PHP</strong><a href="https://github.com/mbeurel/php-lemmatizer" class="link-picto"><twig:Picto name="yipikai/link" /></a><br>Interface PHP pour l’outil de lemmatisation TreeTagger</p>
+        </twig:block>
+      </twig:Text>
+    </twig:block>
+  </twig:BlockContainer>
+
+  <div class="power-by-content">
+    <a class="baseline" href="https://github.com/mbeurel/cv">Crafted <br/>with <span class="little">♥️</span> using<br/> HTML & CSS</a>
+    <span class="punchline"><em>Je n’allais quand même pas le faire sur Word</em> 😆</span>
+  </div>
+{% endblock %}
+
+
+{% block content %}
+
+  <twig:Title htmlTag="h2" theme="title-1" upper="{{ true }}" value="Développeur Full Stack <br/> Lead Symfony" ></twig:Title>
+  <twig:BlockContainer>
+    <twig:block name="content">
+      <twig:Text isHeadline="{{ true }}" wysiwyg="{{ true }}" value="" theme="lg">
+        <twig:block name="content">
+          <p>Développeur Full Stack senior avec <strong>19 ans d’expérience</strong>, spécialisé en <strong>Symfony</strong> et dans le <strong>développement d’applications web sur mesure</strong>. <strong>Lead développeur</strong> depuis 2017 : encadrement d’un développeur et d’alternants, revue de code, choix d’architecture.</p>
+          <p>Conception d’<strong>applications métier complexes</strong> (SaaS multi-tenant, facturation, scraping, machine learning), <strong>intégration front-end responsive</strong> et <strong>accessible</strong>, et exploitation d’<strong>infrastructures Docker</strong> en production. Créateur du framework OpenSource <strong>Austral</strong>.</p>
+          <p>Actuellement : refonte d'<strong>Austral</strong> vers <strong>Symfony 7.4 / PHP 8.4</strong> et intégration de l'<strong>IA</strong> dans les outils métier (<strong>serveurs MCP</strong>).</p>
+        </twig:block>
+      </twig:Text>
+    </twig:block>
+  </twig:BlockContainer>
+
+  <twig:Title htmlTag="h2" value="Expériences Professionnelles" underline="{{ true }}"></twig:Title>
+
+  {# Yipikai Studio #}
+  <twig:Title htmlTag="h3" value="Yipikai Studio – Co-fondateur & Lead Dev" color="{{ true }}"></twig:Title>
+  <twig:BlockContainer offset="{{ true }}">
+    <twig:block name="content">
+      <twig:Title htmlTag="h4">
+        <twig:block name="value">Juin 2021 <twig:Picto name="yipikai/arrow-right"></twig:Picto> Aujourd'hui</twig:block>
+      </twig:Title>
+      <twig:Text wysiwyg="{{ true }}" theme="md">
+        <twig:block name="content">
+          <p>Studio digital nantais de deux associés (développement et direction artistique) : identité de marque, sites web et outils SaaS sur mesure.</p>
+          <ul>
+            <li>Conception et développement d’applications Symfony sur mesure (v4 <twig:Picto name="yipikai/arrow-right"></twig:Picto> 7.4), architecture en couches (domaine, application, infrastructure)</li>
+            <li>Recueil des besoins, chiffrage, rédaction des spécifications techniques, relation directe avec les clients</li>
+            <li>Intégration HTML / CSS / JS responsive, design system et accessibilité numérique (RGAA)</li>
+            <li>Maintenance du socle Austral et des bundles internes (design system, pare-feu applicatif, remontée de logs)</li>
+            <li>Infrastructure et infogérance des sites du studio et de clients : serveurs Linux, Docker Swarm, Traefik, Ansible, supervision, sauvegardes</li>
+            <li>Connexion d’assistants IA aux outils du studio via des serveurs MCP</li>
+          </ul>
+        </twig:block>
+      </twig:Text>
+
+      <twig:Title htmlTag="h4" value="Applications métier pour les clients"></twig:Title>
+      <twig:ProjectList children="{{ [
+        {
+          entitled: "Coopérative funéraire",
+          subTitle: "Outil de facturation et de gestion SaaS",
+          class: "full",
+          description: "<p>Conception, architecture et développement complet d’une plateforme multi-tenant : chaque coopérative gère ses propres données.</p><ul><li>Facturation : dossiers, devis, commandes et factures, catalogue produits, clients et familles</li><li>Documents légaux générés à partir de modèles avec variables, éditeur de documents et thèmes PDF</li><li>Microservice PDF dédié (Node.js, Puppeteer) : fusion de sections, export ZIP</li><li>Architecture en couches (Domain / Application / Infrastructure), traitements asynchrones, notifications en temps réel</li><li>API pour recevoir les demandes de devis du site web</li></ul>",
+          technos: [
+            "Symfony 6.4", "PHP 8.4", "Doctrine", "MariaDB", "Messenger", "Mercure", "TypeScript", "Puppeteer", "Storybook", "Docker"
+          ]
+        },
+        {
+          entitled: "Application de scraping",
+          subTitle: "Client privé",
+          class: "full",
+          description: "<p>Collecte et classement automatique de documents publiés sur des sites, configurés depuis un back-office.</p><ul><li>Pilotage de navigateurs Chrome headless connectés à des proxys (extension Chrome maison), lancés par commande</li><li>Collecte de pages et de documents, extraction du texte des PDF</li><li>Lemmatisation du texte et classification par machine learning (LibLinear) pour déduire le code CPV (nomenclature des marchés publics)</li><li>Traitements asynchrones et suivi en temps réel ; refonte complète en version 2</li></ul>",
+          technos: [
+            "Symfony 5.4", "Panther", "Chrome Headless", "PostgreSQL", "Messenger", "Mercure", "LibLinear", "TreeTagger", "API"
+          ]
+        },
+        {
+          entitled: "Sébastien Geslin",
+          subTitle: "E-commerce luxe",
+          description: "<p>Gestion de projet technique, architecture et développement Full-Stack d'une plateforme de vente haut de gamme ouverte à l'international.</p>
+<ul><li>Marketplace multi-pays : vente dans plusieurs pays depuis une seule plateforme</li>
+<li>Paiement en plusieurs devises avec Stripe</li>
+<li>Géolocalisation des visiteurs et géocodage des adresses (OpenCage)</li>
+<li>Back-office Austral pour gérer le catalogue et les contenus, composants front documentés dans Storybook</li>
+<li>Traitements asynchrones avec Symfony Messenger, déploiement Docker sur l'infrastructure du studio</li></ul>",
+          url: "https://sebastiengeslin.com",
+          class: "full",
+          technos: [
+            "Symfony 6.4", "PHP 8.2", "Stripe", "Multi-devises", "Marketplace", "OpenCage", "Austral", "Storybook", "Docker"
+          ]
+        },
+        {
+          entitled: "Isocom Designer",
+          subTitle: "Outil de conception graphique",
+          description: "<p>Application de création de visuels pour Isocom, avec génération d’images et de SVG</p>",
+          technos: [
+            "Symfony", "Austral", "Imagick", "SVG"
+          ]
+        },
+        {
+          entitled: "Département Loire-Atlantique",
+          subTitle: "Design System OpenSource",
+          description: "<p>Prise en charge de la partie VanillaJS : style guide, front-end & accessibilité numérique</p>",
+          url: "https://design.loire-atlantique.fr",
+          technos: [
+            "VanillaJS", "Jekyll", "SASS", "HTML", "RGAA"
+          ]
+        },
+        {
+          entitled: "PiLeJe",
+          subTitle: "Sites événementiels",
+          description: "<p>Développement Full-Stack et maintenance des sites</p>",
+          technos: [
+            "Symfony 6.4", "Austral", "SEO", "Docker"
+          ]
+        },
+        {
+          entitled: "SJM Avocats",
+          subTitle: "Refonte du site",
+          description: "<p>Développement Full-Stack de la refonte</p>",
+          url: "https://sjm-avocats.fr",
+          technos: [
+            "Symfony 6.4", "Austral 3.1", "SASS"
+          ]
+        },
+        {
+          entitled: "Mon Coiffeur",
+          subTitle: "Plateforme multi-sites",
+          description: "<p>Développement Full-Stack de trois sites, chacun sur son propre domaine, tous gérés depuis un seul back-office.</p>",
+          url: "https://moncoiffeur.fr",
+          technos: [
+            "Symfony 5.4", "Austral", "Elasticsearch", "Géolocalisation", "API Google", "GSAP", "Docker"
+          ]
+        },
+        {
+          entitled: "Aerofab",
+          subTitle: "Brasserie nantaise",
+          description: "<p>Gestion de projet technique & développement Full-Stack</p>",
+          url: "https://aerofab.fr/",
+          technos: [
+            "Symfony", "SASS", "VanillaJS"
+          ]
+        }
+      ] }}"></twig:ProjectList>
+
+      <twig:Title htmlTag="h4" value="Applications internes du studio"></twig:Title>
+      <twig:ProjectList children="{{ [
+        {
+          entitled: "Manager",
+          subTitle: "Pilotage de l'infrastructure Docker",
+          description: "<p>Application interne pour gérer l'infrastructure Docker du studio, dans l'esprit de Portainer.</p>
+<ul><li>Gestion de plusieurs serveurs Docker Swarm (Yipikai et Isocom) depuis une seule interface</li>
+<li>Pilotage des stacks, services et conteneurs : redéploiement, mise à jour, redémarrage</li>
+<li>Consultation des logs des services en direct</li>
+<li>Suivi des ressources (CPU, mémoire) par service et par serveur</li>
+<li>API pour automatiser les opérations et les brancher sur d'autres outils</li></ul>",
+          technos: [
+            "Symfony 6.4", "PHP 8.4", "Austral", "Docker Swarm", "API REST", "Messenger"
+          ]
+        },
+        {
+          entitled: "Services",
+          subTitle: "Plateforme centrale",
+          description: "<p>Plateforme centrale qui fournit aux sites clients du studio les services communs de sécurité, d'emailing et de suivi.</p>
+<ul><li>API de pare-feu applicatif : autorisation des accès par adresse IP, appelée par le bundle Symfony installé sur chaque site</li>
+<li>Gestion du serveur SMTP interne et des clés DKIM des domaines clients</li>
+<li>Collecte centralisée des logs d'erreurs envoyés par les sites, avec recherche dans Elasticsearch</li>
+<li>Bundles Symfony maison (firewall, log) pour brancher un nouveau site en quelques lignes de configuration</li></ul>
+",
+          technos: [
+            "Symfony 6.4", "Austral", "API REST", "Elasticsearch", "Messenger", "SMTP", "DKIM"
+          ]
+        },
+        {
+          entitled: "Ticket",
+          subTitle: "Support client",
+          description: "<p>Application de support et de suivi des demandes clients du studio.</p>
+<ul><li>Création et suivi des tickets clients, de l'ouverture à la résolution</li>
+<li>Gestion du temps passé par ticket et par client</li>
+<li>Messagerie en temps réel entre le studio et les clients (Mercure)</li>
+<li>Notifications par email et notifications push</li></ul>",
+          technos: [
+            "Symfony 6.4", "Austral", "Mercure", "Messenger", "Web Push", "Docker"
+          ]
+        },
+        {
+          entitled: "Learning",
+          subTitle: "Traitement du langage",
+          description: "<p>API de traitement du langage, utilisée par d'autres applications pour classer des textes automatiquement.</p>
+<ul><li>API de lemmatisation et de classification de textes (TreeTagger, LibLinear)</li>
+<li>Gestion des modèles de classification : entraînement et mise à jour</li>
+<li>Traitements asynchrones des demandes avec Symfony Messenger</li>
+<li>Envoi des résultats aux applications clientes par webhook</li></ul>",
+          technos: [
+            "Symfony", "LibLinear", "TreeTagger", "API REST", "Webhooks", "Messenger"
+          ]
+        },
+        {
+          entitled: "Serveurs MCP",
+          subTitle: "IA",
+          description: "<p>Un assistant IA (Claude, ChatGPT…) se connecte directement aux outils métier, avec un accès sécurisé et limité aux droits de l'utilisateur.</p>
+<ul>
+<li><strong>Notes Yipikai</strong> : la base de connaissances du studio (procédures d'infra, fiches projets, règles de développement) est accessible à l'IA, qui la consulte, la met à jour et y documente le travail fait. Authentification SSO Authentik avec MFA, accès réservé à un groupe dédié.</li>
+<li><strong>Ara MCP</strong> : audits d'accessibilité RGAA pilotés par l'IA (création d'audits, saisie des critères, rapports), publiés derrière un proxy OAuth relié au SSO du studio.</li>
+<li><strong>Planka MCP</strong> : gestion des tableaux de projet et des tâches du studio par l'IA.</li>
+<li><strong>Sécurité commune</strong> : SSO Authentik (OIDC, MFA) devant tous les serveurs exposés, sans firewall IP puisque les IP des services d'IA changent. Déploiement en stacks Docker Swarm derrière Traefik.</li>
+</ul>",
+          technos: [
+            "MCP", "Outline", "OAuth", "OIDC", "Authentik", "Docker Swarm", "Traefik"
+          ]
+        },
+        {
+          entitled: "Infrastructure as Code",
+          subTitle: "Ansible",
+          description: "<p>Conception et maintenance du dépôt Ansible qui déploie toute l'infrastructure du studio et de son client Isocom : serveurs Debian chez Scaleway, en Docker Swarm derrière Traefik.</p>
+<ul>
+<li><strong>Une cinquantaine de sites et d'applications déployés automatiquement</strong> : 26 projets clients, 12 sites Isocom, les applications Yipikai et 23 services d'infra (bases de données, SMTP, SSO, supervision…)</li>
+<li><strong>Moteur de déploiement générique</strong> : chaque projet est décrit dans un fichier YAML, et ses stacks Swarm sont générées à partir de templates communs (PHP, Nginx, workers, cron, Traefik)</li>
+<li><strong>Architecture réseau</strong> : proxies TCP HAProxy en frontal (PROXY protocol), Traefik v3 avec certificats Let's Encrypt, pare-feu HTTP par profils et bannissement automatique des IP malveillantes</li>
+<li><strong>Sécurité</strong> : secrets chiffrés (Ansible Vault, secrets Swarm), pare-feu iptables avec retour arrière automatique si l'accès SSH est perdu, mises à jour de sécurité automatiques</li>
+<li><strong>Sauvegardes chiffrées</strong> (Borg / borgmatic) des bases et des fichiers, plusieurs fois par jour, vers un serveur dédié et un NAS</li>
+<li><strong>Environnement de test Vagrant</strong> qui reproduit la production, pour valider chaque changement avant de le déployer</li>
+</ul>",
+          technos: [
+          "Ansible", "Docker Swarm", "Traefik", "HAProxy", "Debian", "Vagrant", "Borg", "Let's Encrypt"
+        ]
+        },
+        {
+          entitled: "Design System Yipikai",
+          subTitle: "design.yipikai.app",
+          description: "<p>Bibliothèque de composants partagée par tous les projets du studio, pour livrer plus vite des interfaces cohérentes et accessibles.</p>
+<ul><li>Distribuée en deux paquets : un bundle Symfony (composants Twig, extensions Twig) et un package npm (SCSS et JavaScript)</li>
+<li>Composants prêts à l'emploi : formulaires (listes de choix, téléphone international), sliders, vidéo en streaming, animations</li>
+<li>Documentation vivante dans Storybook, publiée sur design.yipikai.app</li>
+<li>Utilisé sur les applications du studio (Manager, Coopérative funéraire…) et les sites clients</li></ul>",
+          technos: [
+            "Symfony", "Twig", "SCSS", "JavaScript", "GSAP", "Swiper", "Storybook", "Webpack Encore"
+          ]
+        },
+        {
+          entitled: "Outils Python",
+          subTitle: "Exploitation & sécurité",
+          description: "<p>Outils développés pour exploiter et sécuriser l'infrastructure du studio.</p>
+<ul><li><strong>Traffic</strong> : analyse en continu des logs d'accès Traefik et bannissement automatique des IP malveillantes, avec des durées progressives d'1 heure à 30 jours, appliquées par Traefik via le plugin fail2ban</li>
+<li><strong>MailWatch</strong> : suivi des envois d'emails à partir des logs du serveur SMTP</li>
+<li><strong>multidocker</strong> : pilotage de plusieurs projets Git et docker-compose en une seule commande</li>
+<li><strong>ypk-dump</strong> : sauvegarde et restauration des bases MySQL et PostgreSQL</li></ul>",
+          technos: [
+            "Python 3.12", "SQLite", "Docker", "Traefik", "fail2ban"
+          ]
+        }
+      ] }}"></twig:ProjectList>
+    </twig:block>
+  </twig:BlockContainer>
+  
+  {# Austral #}
+  <twig:Title htmlTag="h3" value="Austral – Back-office & CMS OpenSource pour Symfony" color="{{ true }}"></twig:Title>
+  <twig:BlockContainer offset="{{ true }}">
+    <twig:block name="content">
+      <twig:Title htmlTag="h4">
+        <twig:block name="value">Créateur et mainteneur · Projet interne depuis 2018, OpenSource depuis 2022</twig:block>
+      </twig:Title>
+      <twig:Text wysiwyg="{{ true }}" theme="md">
+        <twig:block name="content">
+          <p>Framework de back-office et CMS modulaire, créé en interne chez Nexboard et utilisé en production depuis 2018, puis publié en OpenSource en 2022 (version 3.0) : une vingtaine de bundles Symfony sous licence MIT, publiés sur Packagist. Il gère l'admin, les pages en blocs de contenu, le SEO, les sites multilingues et multi-domaines, les fichiers, les emails et les notifications en temps réel. C'est le socle de tous les projets du studio.</p>
+          <ul>
+            <li><strong>Audit et refonte</strong> d'environ 100 000 lignes de code sur 21 bundles : passage à Doctrine ORM 3, migration des annotations vers les attributs PHP, injection de dépendances explicite à la place du service locator.</li>
+            <li><strong>Architecture en couches</strong> avec un paquet de contrats commun. Les règles de dépendance entre bundles sont vérifiées automatiquement en CI (deptrac).</li>
+            <li><strong>Industrialisation</strong> : CI GitHub Actions commune à tous les dépôts (PHPUnit, PHPStan, PHP-CS-Fixer, Rector). Chaque bundle a un test qui compile son conteneur de services.</li>
+            <li><strong>Releases synchronisées sur plus de 20 dépôts</strong> par un outil maison : aucun tag n'est créé si un seul dépôt a une CI rouge ou un CHANGELOG incomplet.</li>
+            <li><strong>Sécurisation de l'admin</strong> : protection CSRF sur les actions destructrices, suppression de la désérialisation PHP au profit de JSON, nettoyage du HTML côté serveur.</li>
+            <li><strong>Boîte à outils commune (tools-bundle)</strong> : fonctions utilitaires, classes abstraites, traits, commandes console et extensions Twig, sur lesquels reposent presque tous les bundles. Les générateurs de code en sont sortis en V4 pour devenir maker-bundle, qui crée des entités prêtes à l'emploi : attributs PHP Doctrine et Austral, gestion des traductions.</li>
+            <li><strong>Multi-domaines et multilingue natifs</strong> : un seul back-office gère plusieurs sites, chacun avec son domaine et ses langues. Le domaine et la langue sont détectés à chaque requête, les contenus sont filtrés par domaine (ou partagés entre tous les domaines) et le cache est séparé par domaine et par langue. En V4, la gestion des domaines devient un bundle dédié (domain-bundle, 113 tests) avec une vue par domaine dans l'admin. La traduction des entités est fiabilisée : une simple lecture ne crée plus de traduction vide en base.</li>
+            <li><strong>Serveur MCP intégré (mcp-bundle)</strong> : un assistant IA (Claude, ChatGPT, Mistral…) se connecte au site et modifie le contenu (traduire une page, corriger un article) avec exactement les mêmes droits que l'utilisateur. Authentification par jeton personnel, 286 tests, PHPStan niveau 8, revue de sécurité.</li>
+            <li><strong>Design system de l'admin</strong> documenté dans Storybook (https://design.austral.dev), guides de migration et CHANGELOG pour chaque bundle.</li>
+          </ul>
+        </twig:block>
+      </twig:Text>
+    </twig:block>
+  </twig:BlockContainer>
+
+  {# Nexboard #}
+  <div class="experience-keep">
+    <twig:Title htmlTag="h3" value="Nexboard – Co-fondateur & Lead Dev" color="{{ true }}"></twig:Title>
+    <twig:BlockContainer offset="{{ true }}">
+      <twig:block name="content">
+        <twig:Title htmlTag="h4">
+          <twig:block name="value">Janvier 2017 <twig:Picto name="yipikai/arrow-right"></twig:Picto> Septembre 2022</twig:block>
+        </twig:Title>
+        <twig:Text wysiwyg="{{ true }}" theme="md">
+          <twig:block name="content">
+            <p>Plateforme analytics multi-sources (audience, SEO, SEA, mots-clés, Social Media) : 14 tableaux de bord et reportings, avec un outil de suivi SEO.</p>
+            <ul>
+              <li><strong>Lead développeur</strong> d’une équipe d’un développeur et d’alternants : répartition des tâches, revue de code, accompagnement et montée en compétences</li>
+              <li>Développement sur mesure de l’application Nexboard sous Symfony</li>
+              <li>Scripts de récupération de données via API (Google, Facebook, Instagram…) et de consolidation</li>
+              <li>Création des premières versions d’Austral, socle des sites clients</li>
+              <li>Outil interne de suivi des bugs</li>
+              <li>DevOps & infogérance, déploiement des environnements</li>
+            </ul>
+            <p><strong>Sites clients réalisés sur Austral :</strong> Médecins de Chinguetti (dons en ligne), Groupe Silvya Terrade – Lausanne, Sushiman, Cèdre, Eureka…</p>
+          </twig:block>
+        </twig:Text>
+      </twig:block>
+    </twig:BlockContainer>
+
+  
+  </div>
+
+{# Freelance #}
+  <twig:Title htmlTag="h3" value="Freelance – Développeur FullStack" color="{{ true }}"></twig:Title>
+  <twig:BlockContainer offset="{{ true }}">
+    <twig:block name="content">
+      <twig:Title htmlTag="h4">
+        <twig:block name="value">Décembre 2011 <twig:Picto name="yipikai/arrow-right"></twig:Picto> Décembre 2019</twig:block>
+      </twig:Title>
+      <twig:Text wysiwyg="{{ true }}" theme="md">
+        <twig:block name="content">
+          <ul>
+            <li>Développement sur mesure Symfony (v2 <twig:Picto name="yipikai/arrow-right"></twig:Picto> 4)</li>
+            <li>Intégration HTML desktop et responsive, JavaScript natif ou jQuery</li>
+            <li>Définition des besoins clients et rédaction des spécifications techniques</li>
+            <li>DevOps & infogérance</li>
+          </ul>
+        </twig:block>
+      </twig:Text>
+      <twig:Title htmlTag="h4" value="Projets marquants"></twig:Title>
+      <twig:ProjectList children="{{ [
+        {
+          entitled: "Revel'Home",
+          subTitle: "Application sur mesure",
+          description: "<p>Développement back-end et front-end, échanges en temps réel avec Mercure, paiement MangoPay</p>",
+          technos: [
+            "Symfony", "Mercure", "MangoPay", "SASS", "jQuery", "API REST"
+          ]
+        },
+        {
+          entitled: "Justify",
+          subTitle: "Outil de facturation sur mesure",
+          description: "<p>Création et édition de devis et de factures, génération des documents en PDF</p>",
+          technos: [
+            "Symfony", "Wkhtmltopdf", "LESS", "HTML", "jQuery", "API REST"
+          ]
+        },
+        {
+          entitled: "Position",
+          subTitle: "Positionnement Google",
+          description: "<p>Récupération des 100 premiers résultats Google pour un mot-clé et une localisation, géolocalisation des résultats, API, proxys</p>",
+          technos: [
+            "Symfony", "Chrome Headless", "Géolocalisation", "API REST"
+          ]
+        },
+        {
+          entitled: "Engrenages – Jeu interactif",
+          subTitle: "Canal +",
+          description: "<p>Gameplay sur mesure, déblocage de contenus selon la progression, partage sur les réseaux sociaux, emailing de masse</p>",
+          technos: [
+            "Symfony", "Gameplay", "Emailing", "Réseaux sociaux"
+          ]
+        },
+        {
+          entitled: "Sepamat",
+          subTitle: "Réseau de location de véhicules",
+          class: "full",
+          description: "<p>Intégration responsive et interactions JavaScript pour EuropCar Atlantique, LocEco, Zenius, Véhicule Idéal et Marguerite</p>",
+          technos: [
+            "HTML", "CSS", "JavaScript", "Responsive"
+          ]
+        }
+      ] }}"></twig:ProjectList>
+    </twig:block>
+  </twig:BlockContainer>
+
+  {# Intuiti #}
+  <div class="experience-keep">
+    <twig:Title htmlTag="h3" value="Intuiti – Développeur / Intégrateur" color="{{ true }}"></twig:Title>
+    <twig:BlockContainer offset="{{ true }}">
+      <twig:block name="content">
+        <twig:Title htmlTag="h4">
+          <twig:block name="value">Décembre 2007 <twig:Picto name="yipikai/arrow-right"></twig:Picto> Décembre 2011</twig:block>
+        </twig:Title>
+        <twig:Text wysiwyg="{{ true }}" theme="md">
+          <twig:block name="content">
+            <p>Intégration et développement pour de nombreux clients : sites institutionnels, e-commerce, extranets, intranets, sites multilingues et outils sur mesure.</p>
+            <ul>
+              <li>Développement Symfony (v1) et eZ Publish, intégration HTML, JavaScript avec jQuery</li>
+              <li><strong>LNS Lactalis :</strong> plusieurs sites web et e-commerce</li>
+              <li><strong>Pichon :</strong> site institutionnel sur eZ Publish en plus de 10 langues</li>
+              <li><strong>CEI4vents</strong> et <strong>Atout Linguistique :</strong> sites d’achat de séjours linguistiques et extranet pour les colonies</li>
+            </ul>
+          </twig:block>
+        </twig:Text>
+      </twig:block>
+    </twig:BlockContainer>
+  </div>
+
+{% endblock %}

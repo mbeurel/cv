@@ -1,0 +1,72 @@
+/*!
+ * This file is part of the App package.
+ *
+ * (c) Yipikai <support@yipikai.studio>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+// Full resume page: long content printed on several A4 pages.
+.page-full {
+  #main-container {
+    height: auto;
+    // Fixed column widths, matched by the print background below.
+    .left-container {
+      flex: 0 0 35%;
+      min-width: 0;
+    }
+    .right-container {
+      flex: 0 0 65%;
+      min-width: 0;
+      height: auto;
+    }
+    // Repeat the column padding at the top and bottom of every printed page.
+    .left-container,
+    .right-container {
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+  }
+  .project-list-container {
+    .project-content {
+      break-inside: avoid;
+      &.full {
+        width: 100%;
+      }
+    }
+  }
+  .title-area {
+    break-after: avoid;
+  }
+  // Keep a short experience (title, dates and text) on a single page.
+  .experience-keep {
+    break-inside: avoid;
+    margin-top: 2rem;
+  }
+  .experience-keep + .title-area {
+    margin-top: 2rem;
+  }
+  .power-by-content {
+    padding-top: 30rem;
+    break-inside: avoid;
+  }
+  .text-area li,
+  .text-headline li {
+    break-inside: avoid;
+  }
+  .block-container.offset > .text-area {
+    break-inside: avoid;
+  }
+}
+
+@media print {
+  html:has(body.page-full),
+  body.page-full {
+    height: auto;
+  }
+  // Extend both columns down to the bottom of the last printed page.
+  html:has(body.page-full) {
+    background: linear-gradient(90deg, var(--color-left-container) 35%, transparent 35%), var(--color-white);
+  }
+}

@@ -39,4 +39,24 @@ class MainController extends AbstractController
     ));
     return $this->render('Pages/index.html.twig', $this->templateParameters->getParameters());
   }
+
+  /**
+   * full
+   *
+   * Full resume, printed on several pages (detailed version for service companies).
+   *
+   * @return Response
+   */
+  #[Route('/full')]
+  public function full(): Response
+  {
+    $this->templateParameters->addParameters("page", array(
+      "keyname" =>  "full",
+      "meta"    =>  array(
+        "title"       => "Matthieu Beurel - CV complet",
+        "description" => "Matthieu Beurel - CV complet"
+      )
+    ));
+    return $this->render('Pages/full.html.twig', $this->templateParameters->getParameters());
+  }
 }
